@@ -27,6 +27,8 @@ if missing_columns:
     raise ValueError(
         'Bank Marketing data is missing required columns: ' + ', '.join(missing_columns)
     )
+if df.empty:
+    raise ValueError('Bank Marketing data contains no campaign records')
 
 for column in ('age', 'campaign'):
     numeric_values = pd.to_numeric(df[column], errors='coerce')
